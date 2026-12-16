@@ -1,4 +1,5 @@
 {
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
   "source_base_path": "/home/runner/work/msquic/msquic",
   "xrefmap": "xrefmap.yml",
   "files": [
@@ -52,10 +53,10 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "docs/CredScan.md",
+      "source_relative_path": "docs/CIBIR.md",
       "output": {
         ".html": {
-          "relative_path": "docs/CredScan.html"
+          "relative_path": "docs/CIBIR.html"
         }
       },
       "version": ""
@@ -72,20 +73,20 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "docs/Development.md",
+      "source_relative_path": "docs/Diagnostics.md",
       "output": {
         ".html": {
-          "relative_path": "docs/Development.html"
+          "relative_path": "docs/Diagnostics.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "docs/Diagnostics.md",
+      "source_relative_path": "docs/Execution.md",
       "output": {
         ".html": {
-          "relative_path": "docs/Diagnostics.html"
+          "relative_path": "docs/Execution.html"
         }
       },
       "version": ""
@@ -122,6 +123,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "docs/OpenSSLSymbolPrefix.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/OpenSSLSymbolPrefix.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "docs/PGO.md",
       "output": {
         ".html": {
@@ -136,6 +147,26 @@
       "output": {
         ".html": {
           "relative_path": "docs/Platforms.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/PreviewFeatures.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/PreviewFeatures.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/QTIP.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/QTIP.html"
         }
       },
       "version": ""
@@ -192,20 +223,10 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "docs/TLS.md",
+      "source_relative_path": "docs/TaskManagement.md",
       "output": {
         ".html": {
-          "relative_path": "docs/TLS.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "docs/TSG.md",
-      "output": {
-        ".html": {
-          "relative_path": "docs/TSG.html"
+          "relative_path": "docs/TaskManagement.html"
         }
       },
       "version": ""
@@ -222,10 +243,30 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "docs/TroubleshootingGuide.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/TroubleshootingGuide.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "docs/Versions.md",
       "output": {
         ".html": {
           "relative_path": "docs/Versions.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/XDP.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/XDP.html"
         }
       },
       "version": ""
@@ -282,10 +323,40 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "docs/api/ConnectionExportKeyingMaterial.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/ConnectionExportKeyingMaterial.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "docs/api/ConnectionOpen.md",
       "output": {
         ".html": {
           "relative_path": "docs/api/ConnectionOpen.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/api/ConnectionOpenInPartition.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/ConnectionOpenInPartition.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/api/ConnectionPoolCreate.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/ConnectionPoolCreate.html"
         }
       },
       "version": ""
@@ -346,6 +417,36 @@
       "output": {
         ".html": {
           "relative_path": "docs/api/DatagramSend.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/api/ExecutionCreate.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/ExecutionCreate.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/api/ExecutionDelete.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/ExecutionDelete.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/api/ExecutionPoll.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/ExecutionPoll.html"
         }
       },
       "version": ""
@@ -472,10 +573,40 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "docs/api/QUIC_CONNECTION_POOL_CONFIG.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/QUIC_CONNECTION_POOL_CONFIG.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "docs/api/QUIC_CREDENTIAL_CONFIG.md",
       "output": {
         ".html": {
           "relative_path": "docs/api/QUIC_CREDENTIAL_CONFIG.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/api/QUIC_HANDSHAKE_INFO.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/QUIC_HANDSHAKE_INFO.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/api/QUIC_KEYING_MATERIAL_CONFIG.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/QUIC_KEYING_MATERIAL_CONFIG.html"
         }
       },
       "version": ""
@@ -532,6 +663,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "docs/api/QUIC_STATELESS_RETRY_CONFIG.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/QUIC_STATELESS_RETRY_CONFIG.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "docs/api/QUIC_STATUS.md",
       "output": {
         ".html": {
@@ -542,10 +683,40 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "docs/api/QUIC_STREAM_CALLBACK.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/QUIC_STREAM_CALLBACK.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/api/QUIC_STREAM_EVENT.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/QUIC_STREAM_EVENT.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "docs/api/RegistrationClose.md",
       "output": {
         ".html": {
           "relative_path": "docs/api/RegistrationClose.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/api/RegistrationClose2.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/RegistrationClose2.html"
         }
       },
       "version": ""
@@ -622,6 +793,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "docs/api/StreamProvideReceiveBuffers.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api/StreamProvideReceiveBuffers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "docs/api/StreamReceiveComplete.md",
       "output": {
         ".html": {
@@ -674,11 +855,107 @@
       "type": "Toc",
       "source_relative_path": "docs/api/toc.yml",
       "output": {
-        ".json": {
-          "relative_path": "docs/api/toc.json"
-        },
         ".html": {
           "relative_path": "docs/api/toc.html"
+        },
+        ".json": {
+          "relative_path": "docs/api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/contrib/CredScan.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/contrib/CredScan.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/contrib/Development.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/contrib/Development.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/contrib/Range.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/contrib/Range.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/contrib/ReceiveBuffer.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/contrib/ReceiveBuffer.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/contrib/ReleaseGuide.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/contrib/ReleaseGuide.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/contrib/TLS.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/contrib/TLS.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "docs/contrib/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/contrib/toc.html"
+        },
+        ".json": {
+          "relative_path": "docs/contrib/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/experimental/RDMA.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/experimental/RDMA.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "docs/experimental/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/experimental/toc.html"
+        },
+        ".json": {
+          "relative_path": "docs/experimental/toc.json"
         }
       },
       "version": ""
@@ -877,11 +1154,11 @@
       "type": "Toc",
       "source_relative_path": "docs/toc.yml",
       "output": {
-        ".json": {
-          "relative_path": "docs/toc.json"
-        },
         ".html": {
           "relative_path": "docs/toc.html"
+        },
+        ".json": {
+          "relative_path": "docs/toc.json"
         }
       },
       "version": ""
@@ -990,11 +1267,11 @@
       "type": "Toc",
       "source_relative_path": "toc.yml",
       "output": {
-        ".json": {
-          "relative_path": "toc.json"
-        },
         ".html": {
           "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
         }
       },
       "version": ""

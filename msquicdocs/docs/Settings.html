@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8">
@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -54,7 +60,7 @@
             <div id="navbar">
               <form class="search" role="search" id="search">
                 <i class="bi bi-search"></i>
-                <input class="form-control" id="search-query" type="search" disabled="" placeholder="Search" autocomplete="off" aria-label="Search">
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
               </form>
             </div>
           </div>
@@ -410,6 +416,20 @@ Generally MsQuic already choses the best / most correct default values for all s
 <td>0 (FALSE)</td>
 <td>Enable multi receive support</td>
 </tr>
+<tr>
+<td>XDP</td>
+<td>uint8_t</td>
+<td>XdpEnabled</td>
+<td>0 (FALSE)</td>
+<td>Enable XDP.</td>
+</tr>
+<tr>
+<td>QTIP</td>
+<td>uint8_t</td>
+<td>QTIPEnabled</td>
+<td>0 (FALSE)</td>
+<td>Enable QTIP. XDP must be used. Clients will only send/recv QTIP xor UDP traffic, listeners accept both. <a href="QTIP.html">More info</a></td>
+</tr>
 </tbody>
 </table>
 <p>The types map to registry types as follows:</p>
@@ -451,11 +471,63 @@ Generally MsQuic already choses the best / most correct default values for all s
 <td>Unset</td>
 <td>Sets the list of QUIC versions that is supported and negotiated by every single QUIC server instance in this deployment. Used to generate the AvailableVersions list in the Version Negotiation Extension Transport Parameter.</td>
 </tr>
+<tr>
+<td>Version Negotiation Ext. Enabled</td>
+<td>uint32_t</td>
+<td>VersionNegotiationExtEnabled</td>
+<td>0 (FALSE)</td>
+<td>Enables the Version Negotiation Extension.</td>
+</tr>
 </tbody>
 </table>
 <p>The <code>uint32_t[]</code> type is a <code>REG_BINARY</code> blob of the versions list, with each version in little-endian format.</p>
 <p>All restrictions and effects on the versions mentioned in <a href="Versions.html">QUIC_VERSION_SETTINGS</a> apply to the registry-set versions as well.</p>
 <p>Particularly, on server, these must be set <strong>GLOBALLY</strong> if you want them to take effect for servers.</p>
+<p>The following settings are available via registry as well as via <a href="api/QUIC_STATELESS_RETRY_CONFIG.html">QUIC_STATELESS_RETRY_CONFIG</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Type</th>
+<th>Registry Name</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stateless Retry Key Rotation interval</td>
+<td>uint32_t</td>
+<td>RetryKeyRotationMs</td>
+<td>30000</td>
+<td>The interval stateless retry keys are rotated on. A token is valid for 2x this interval.</td>
+</tr>
+<tr>
+<td>Stateless Retry Key Algorithm</td>
+<td>uint32_t</td>
+<td>RetryKeyAlgorithm</td>
+<td>QUIC_AEAD_ALGORITHM_AES_256_GCM</td>
+<td>The algorithm used to protect the stateless retry token.</td>
+</tr>
+<tr>
+<td>Stateless Retry Key Secret</td>
+<td>uint8_t[]</td>
+<td>RetryKeySecret</td>
+<td>Randomly Generated</td>
+<td>The secret material used to generate the stateless retry keys. <strong>MUST</strong> be secure randomness!</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>uint8_t[]</code> type is a <code>REG_BINARY</code> blob of the secret material, and must be the same length (in bytes) as the algorithm's key.</p>
+<p>These settings only take effect in the global registry location.</p>
+<p>When changing the stateless retry configuration via registry, admins <strong>MUST</strong> delete the existing RetryKeyRotationMs, RetryKeyAlgorithm, and RetryKeySecret registry values (if present) before writing the new values. This prevents a split state from occurring while applying settings.</p>
+<p>For consistency when configuring Stateless Retry via the registry, values <strong>MUST</strong> be written in the following order:</p>
+<ol>
+<li>RetryKeyRotationMs</li>
+<li>RetryKeyAlgorithm</li>
+<li>RetryKeySecret</li>
+</ol>
+<p>See <a href="api/QUIC_STATELESS_RETRY_CONFIG.html">QUIC_STATELESS_RETRY_CONFIG</a> for more information.</p>
 <h2 id="quic_settings">QUIC_SETTINGS</h2>
 <p>A <a href="api/QUIC_SETTINGS.html">QUIC_SETTINGS</a> struct is used to configure settings on a <code>Configuration</code> handle, <code>Connection</code> handle, or globally.</p>
 <p>For more details see <a href="api/QUIC_SETTINGS.html">QUIC_SETTINGS</a>.</p>
@@ -528,8 +600,8 @@ Generally MsQuic already choses the best / most correct default values for all s
 <td>Git hash used to build MsQuic (null terminated string)</td>
 </tr>
 <tr>
-<td><code>QUIC_PARAM_GLOBAL_EXECUTION_CONFIG</code><br> 9</td>
-<td>QUIC_EXECUTION_CONFIG</td>
+<td><code>QUIC_PARAM_GLOBAL_EXECUTION_CONFIG</code><br> 9 (preview)</td>
+<td>QUIC_GLOBAL_EXECUTION_CONFIG</td>
 <td>Both</td>
 <td>Globally configure the execution model used for QUIC. Must be set before opening registration.</td>
 </tr>
@@ -544,6 +616,30 @@ Generally MsQuic already choses the best / most correct default values for all s
 <td>uint8_t[]</td>
 <td>Set-Only</td>
 <td>Globally change the stateless reset key for all subsequent connections.</td>
+</tr>
+<tr>
+<td><code>QUIC_PARAM_GLOBAL_STATISTICS_V2_SIZES</code><br> 12</td>
+<td>uint32_t[]</td>
+<td>Get-only</td>
+<td>Array of well-known sizes for each version of the QUIC_STATISTICS_V2 struct. The output array length is variable; pass a buffer of uint32_t and check BufferLength for the number of sizes returned. See GetParam documentation for usage details.</td>
+</tr>
+<tr>
+<td><code>QUIC_PARAM_GLOBAL_VERSION_NEGOTIATION_ENABLED</code><br> (preview)</td>
+<td>uint8_t (BOOLEAN)</td>
+<td>Both</td>
+<td>Globally enable the version negotiation extension for all client and server connections.</td>
+</tr>
+<tr>
+<td><code>QUIC_PARAM_GLOBAL_STATELESS_RETRY_CONFIG</code><br> 13</td>
+<td><a href="api/QUIC_STATELESS_RETRY_CONFIG.html">QUIC_STATELESS_RETRY_CONFIG</a></td>
+<td>Set-Only</td>
+<td>Configure the stateless retry token secret, key algorithm, and key rotation interval. The secret length <em>must</em> match the AEAD algorithm key length.</td>
+</tr>
+<tr>
+<td><code>QUIC_PARAM_GLOBAL_XDP_MAP_CONFIG</code><br> 14 (preview)</td>
+<td>QUIC_XDP_MAP_CONFIG[]</td>
+<td>Both</td>
+<td>Configures XDP maps per interface. If using maps, this parameter must be set prior to opening any registration. See <a href="XDP.html#api-quic_param_global_xdp_map_config">MsQuic over XDP</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -595,6 +691,12 @@ Generally MsQuic already choses the best / most correct default values for all s
 <td>Set-only</td>
 <td>Calls <code>SetCredentialsAttributesW</code> with the supplied attribute and buffer on the credential handle. Schannel-only. Only valid once the credential has been loaded.</td>
 </tr>
+<tr>
+<td><code>QUIC_PARAM_CONFIGURATION_VERSION_NEG_ENABLED</code><br> (preview)</td>
+<td>uint8_t (BOOLEAN)</td>
+<td>Both</td>
+<td>Enables the version negotiation extension for all client connections on the configuration.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="listener-parameters">Listener Parameters</h2>
@@ -625,7 +727,19 @@ Generally MsQuic already choses the best / most correct default values for all s
 <td><code>QUIC_PARAM_LISTENER_CIBIR_ID</code><br> 2</td>
 <td>uint8_t[]</td>
 <td>Both</td>
-<td>The CIBIR well-known idenfitier.</td>
+<td>Sets a <a href="CIBIR.html">CIBIR</a> (CID-Based Identification and Routing) well-known identifier.</td>
+</tr>
+<tr>
+<td><code>QUIC_PARAM_DOS_MODE_EVENTS</code><br> 2</td>
+<td>BOOLEAN</td>
+<td>Both</td>
+<td>The Listener opted in for DoS Mode event.</td>
+</tr>
+<tr>
+<td><code>QUIC_PARAM_LISTENER_PARTITION_INDEX</code><br> (preview)</td>
+<td>uint16_t</td>
+<td>Both</td>
+<td>The partition to use for listener callback events and incoming connections.</td>
 </tr>
 </tbody>
 </table>
@@ -791,6 +905,24 @@ Generally MsQuic already choses the best / most correct default values for all s
 <td>Get-only</td>
 <td>The original destination connection ID used by the client to connect to the server.</td>
 </tr>
+<tr>
+<td><code>QUIC_PARAM_CONN_SEND_DSCP</code> <br> 25</td>
+<td>uint8_t</td>
+<td>Both</td>
+<td>The DiffServ Code Point put in the DiffServ field (formerly TypeOfService/TrafficClass) on packets sent from this connection.</td>
+</tr>
+<tr>
+<td><code>QUIC_PARAM_CONN_NETWORK_STATISTICS</code> <br> 32</td>
+<td>QUIC_NETWORK_STATISTICS</td>
+<td>Get-only</td>
+<td>Returns Connection level network statistics</td>
+</tr>
+<tr>
+<td><code>QUIC_PARAM_CONN_CLOSE_ASYNC</code> <br> 26</td>
+<td>uint8_t (BOOLEAN)</td>
+<td>Both</td>
+<td>The desired connection close behavior. Defaults to false (synchronous).</td>
+</tr>
 </tbody>
 </table>
 <h3 id="quic_param_conn_statistics_v2">QUIC_PARAM_CONN_STATISTICS_V2</h3>
@@ -889,7 +1021,7 @@ Generally MsQuic already choses the best / most correct default values for all s
 <td><code>QUIC_PARAM_STREAM_PRIORITY</code> <br> 3</td>
 <td>uint16_t</td>
 <td>Get/Set</td>
-<td>Stream priority.</td>
+<td>A value from 0x0 to 0xFFFF that indicates the Stream priority. 0xFFFF is highest priority. Data on higher priority stream get sent first. All streams start with priority 0x7FFF by default.</td>
 </tr>
 <tr>
 <td><code>QUIC_PARAM_STREAM_STATISTICS</code> <br> 4</td>

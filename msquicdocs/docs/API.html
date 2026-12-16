@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8">
@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -54,7 +60,7 @@
             <div id="navbar">
               <form class="search" role="search" id="search">
                 <i class="bi bi-search"></i>
-                <input class="form-control" id="search-query" type="search" disabled="" placeholder="Search" autocomplete="off" aria-label="Search">
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
               </form>
             </div>
           </div>
@@ -128,11 +134,11 @@
 </tr>
 <tr>
 <td><em>app context</em> or<br> <em>context</em></td>
-<td>A (possibly null) pointer registered with an MsQuic object. It is passed to callback handlers.</td>
+<td>A (possibly null) pointer registered with an MsQuic object. It is passed to the app's callback handlers.</td>
 </tr>
 <tr>
 <td><em>event</em></td>
-<td>An upcall to a callback handler.</td>
+<td>Beginning or ending of a specific condition or action in the MsQuic library that results in the app's callback hander invocation.</td>
 </tr>
 </tbody>
 </table>
@@ -153,7 +159,7 @@
 <p><a href="#listener"><strong>Listener</strong></a> – Server side only, this object provides the interface for an app to accept incoming connections from clients. Once the connection has been accepted, it is independent of the listener. The app may create as many of these as necessary.</p>
 <p><a href="#connection"><strong>Connection</strong></a> – Represents the actual QUIC connection state between the client and server. The app may create (and/or accept) as many of these as necessary.</p>
 <p><a href="#stream"><strong>Stream</strong></a> – The layer at which application data is exchanged. Streams may be opened by either peer of a connection and may be unidirectional or bidirectional. For a single connection, as many streams as necessary may be created.</p>
-<p>(For more details on the inner design of MsQuic see: <a href="TLS.html">TLS</a>)</p>
+<p>(For more details on the inner design of MsQuic see: <a href="contrib/TLS.html">TLS</a>)</p>
 <h2 id="versioning">Versioning</h2>
 <p>MsQuic API follows <a href="https://semver.org/">semantic versioning</a> rules for updating the library version number (seen <a href="https://github.com/microsoft/msquic/tree/main/src/inc/msquic.ver">here</a>).</p>
 <p>The <strong>MAJOR</strong> version <strong>must change</strong> when:</p>
@@ -170,11 +176,7 @@
 </ul>
 <p>The <strong>PATCH</strong> version <strong>only changes</strong> when a servicing fix is made to an existing release.</p>
 <h2 id="execution-mode">Execution Mode</h2>
-<p>In general, MsQuic uses a callback model for all asynchronous events up to the app. This includes things like connection state changes, new streams being created, stream data being received, and stream sends completing. All these events are indicated to the app via the callback handler, on a thread owned by MsQuic.</p>
-<p>Generally, MsQuic creates multiple threads to parallelize work, and therefore will make parallel/overlapping upcalls to the application, but not for the same connection. All upcalls to the app for a single connection and all child streams are always delivered serially. This is not to say, though, it will always be on the same thread. MsQuic does support the ability to shuffle connections around to better balance the load.</p>
-<p>Apps are expected to keep any execution time in the callback <strong>to a minimum</strong>. MsQuic does not use separate threads for the protocol execution and upcalls to the app. Therefore, any significant delays on the callback <strong>will delay the protocol</strong>. Any significant time or work needed to be completed by the app must happen on its own thread.</p>
-<p>This doesn't mean the app isn't allowed to do any work in the callback. In fact, many things are expressly designed to be most efficient when the app does them on the callback. For instance, closing a handle to a connection or stream is ideally implemented in the &quot;shutdown complete&quot; indications.</p>
-<p>One important aspect of this design is that all blocking calls invoked on a callback always happen inline (to prevent deadlocks), and will supercede any calls in progress or queued from a separate thread.</p>
+<p>MsQuic has a very different execution model than classic BSD-style sockets. Please see <a href="Execution.html">Execution</a> for more details on how threads and upcalls are handled inside of MsQuic.</p>
 <h2 id="settings-and-configuration">Settings and Configuration</h2>
 <p>MsQuic supports a variety of configuration options available to both application developers and administrators deploying MsQuic. See <a href="Settings.html">Settings</a> for a detailed explanation of these settings and configuration options.</p>
 <h1 id="api-objects">API Objects</h1>
@@ -188,7 +190,7 @@
 <p>Please note, there is no explicit start/stop API for this library. Each API function table has a reference on the QUIC library: the library is initialized when the first call to <a href="api/MsQuicOpenVersion.html">MsQuicOpenVersion</a> succeeds and uninitialized when the last call to <a href="api/MsQuicClose.html">MsQuicClose</a> completes. An app should therefore beware of repeatedly calling <a href="api/MsQuicOpenVersion.html">MsQuicOpenVersion</a> and <a href="api/MsQuicClose.html">MsQuicClose</a>, as library setup/cleanup can be expensive.</p>
 <h2 id="registration">Registration</h2>
 <p>Generally, each app only needs a single registration. The registration represents the execution context where all logic for the app's connections run. The library will create a number of worker threads for each registration, shared for all the connections. This execution context is not shared between different registrations.</p>
-<p>A registration is created by calling <a href="api/RegistrationOpen.html">RegistrationOpen</a> and deleted by calling <a href="api/RegistrationClose.html">RegistrationClose</a>.</p>
+<p>A registration is created by calling <a href="api/RegistrationOpen.html">RegistrationOpen</a> and deleted by calling <a href="api/RegistrationClose.html">RegistrationClose</a> or (Preview) <a href="api/RegistrationClose2.html">RegistrationClose2</a>.</p>
 <h2 id="configuration">Configuration</h2>
 <p>TODO</p>
 <p>A configuration is created by calling <a href="api/ConfigurationOpen.html">ConfigurationOpen</a> and deleted by calling <a href="api/ConfigurationClose.html">ConfigurationClose</a>.</p>
